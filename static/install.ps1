@@ -31,8 +31,10 @@
 
 function Die {
     param([string[]]$Messages)
-    $Messages | ForEach-Object { [Console]::Error.WriteLine($_) }
-    exit 111
+    # `exit` would close the user's window under `irm ... | iex`.
+    # Without "Stop", SilentlyContinue can skip the throw.
+    $ErrorActionPreference = "Stop"
+    throw ($Messages -join "`n")
 }
 
 function Main {
@@ -65,13 +67,20 @@ function Main {
         try {
             Invoke-WebRequest -Uri $Url -OutFile $Tmp -UseBasicParsing
         } catch {
-            Die "Failed to download $Url" `
+            Die "Failed to download $Url",
                 "(has a release for $Target been published yet? see .github/workflows/ci.yml)"
         }
 
         & $Tmp --version *> $null
         if ($LASTEXITCODE) {
-            Die "Downloaded llmman binary failed to run"
+            $Messages = @("Downloaded llmman binary failed to run (exit code $LASTEXITCODE)")
+            # 0xC0000135, STATUS_DLL_NOT_FOUND
+            if ($LASTEXITCODE -eq -1073741515) {
+                $Messages += "The Visual C++ runtime (VCRUNTIME140.dll) may be missing. With Scoop, this installs it:",
+                    "  scoop bucket add extras",
+                    "  scoop install extras/vcredist2022"
+            }
+            Die $Messages
         }
 
         if ($env:SKIP_INSTALL) {
