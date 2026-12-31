@@ -1,0 +1,63 @@
+WEBVTT
+
+NOTE The video has no sound. These captions say what is on the screen.
+
+00:00:00.000 --> 00:00:02.400
+In a terminal, we type: llmman launch opencode
+
+00:00:02.500 --> 00:00:08.400
+llmman starts a model and opens OpenCode.
+Shown at 2 times real speed.
+
+00:00:08.500 --> 00:00:11.900
+In OpenCode, we type /models and press Enter.
+
+00:00:12.000 --> 00:00:14.900
+The models we pulled are at the top of the list, under "llmman".
+
+00:00:15.000 --> 00:00:21.700
+We search for muse-glimmer-1.5
+and pick the row marked "llmman".
+
+00:00:21.800 --> 00:00:24.700
+OpenCode asks for a variant. We keep "Default".
+
+00:00:24.800 --> 00:00:27.700
+The line under the prompt now says
+muse-glimmer-1.5:latest llmman
+
+00:00:27.800 --> 00:00:32.900
+We ask for an arcade game in one file:
+a friendly manatee in a sunlit lagoon.
+
+00:00:33.000 --> 00:00:39.100
+Eat sea grass and gold starfish, avoid jellyfish
+and drifting anchors. Three hearts.
+
+00:00:39.300 --> 00:00:47.500
+Muse Glimmer 1.5 plans the game and writes index.html.
+Shown at 59 times real speed.
+
+00:00:47.700 --> 00:00:55.500
+It opens the game in headless Chrome, finds mistakes
+and fixes them. Shown at 21 times real speed.
+
+00:00:55.600 --> 00:01:03.400
+It also tests scoring, restart and game over.
+Still at 21 times real speed.
+
+00:01:03.500 --> 00:01:09.400
+Done: 13 minutes 37 seconds, 35.7 tokens per second.
+
+00:01:09.500 --> 00:01:12.400
+The finished game, Manatee Lagoon. Space starts it.
+
+00:01:12.500 --> 00:01:20.900
+A script presses the arrow keys.
+Sea grass gives 10 points, a gold starfish 50.
+
+00:01:21.000 --> 00:01:31.900
+Jellyfish and anchors cost one of three hearts.
+
+00:01:32.000 --> 00:01:36.400
+The video ends at 410 points, with all three hearts left.

@@ -6,17 +6,64 @@
 {% block og_title %}{{ page.title }}{% endblock og_title %}
 {% block og_description %}{{ page.description | default(value=config.description) }}{% endblock og_description %}
 
+{% block social %}{% if page.extra.hero is defined and page.extra.hero.video is defined %}<meta property="og:image" content="{{ page.extra.hero.video.poster }}">
+<meta name="twitter:card" content="summary_large_image">{% else %}<meta name="twitter:card" content="summary">{% endif %}{% endblock social %}
+
+{% block body_class %}{% if page.extra.hero | default(value=false) or page.extra.toc | default(value=false) %}wide{% endif %}{% endblock body_class %}
+
 {% block content %}
-<article class="wrap section post">
+{% set hero = page.extra.hero | default(value=false) %}{% set toc = page.extra.toc | default(value=false) %}
+<article class="wrap section post{% if hero %} post-launch{% endif %}{% if toc %} has-toc{% endif %}">
   <header class="post-head">
+    {% if hero %}<div class="launch"><div class="launch-copy">{% endif %}
     <p class="post-meta">
       <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%B %-d, %Y") }}</time>
       · {{ page.reading_time }} min read
       {% if page.extra.author %}· {{ page.extra.author }}{% endif %}
     </p>
-    <h1>{{ page.title }}</h1>
+    {#- In the large type of a launch post, keep a version number with its name. -#}
+    <h1>{% if hero %}{{ page.title | regex_replace(pattern=" ([0-9])", rep=" $1") }}{% else %}{{ page.title }}{% endif %}</h1>
     {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+    {% if hero %}
+      {% if hero.commands %}
+      <div class="launch-cmds">
+        {% for c in hero.commands %}{% set pill_cmd = c %}{% set pill_label = "Copy: " ~ c %}{% include "pill.html" %}{% endfor %}
+      </div>
+      {% endif %}
+      {% if hero.note %}<p class="launch-note">{{ hero.note | markdown(inline=true) | safe }}</p>{% endif %}
+    </div>
+    {% if hero.video %}{% set v = hero.video %}
+    <figure class="launch-video">
+      <div class="player">
+        <video controls playsinline preload="none" width="{{ v.width }}" height="{{ v.height }}" poster="{{ v.poster }}" src="{{ v.src }}" aria-label="{{ v.label }}">
+          {% if v.captions %}<track kind="captions" srclang="en" label="English" src="{% if v.captions is containing(pat=":") %}{{ v.captions }}{% else %}{{ page.permalink ~ v.captions }}{% endif %}">{% endif %}
+          <a href="{{ v.src }}">Download the video</a>
+        </video>
+        <button type="button" class="play" data-play aria-label="Play video: {{ v.label }}" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z"/></svg></button>
+      </div>
+      {% if v.caption or v.badge %}<figcaption>{% if v.badge %}<span class="badge">{{ v.badge }}</span> {% endif %}{{ v.caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+    </div>
+    {% if hero.facts %}
+    <dl class="facts">
+      {% for f in hero.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}{% if f.note %}<span>{{ f.note }}</span>{% endif %}</dd></div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+    {% endif %}
   </header>
+
+  {% if toc %}
+  <nav class="toc" aria-labelledby="toc-title">
+    <p id="toc-title">On this page</p>
+    <ul>
+      {% for h in page.toc %}<li><a href="#{{ h.id }}">{{ h.title }}</a>{% if h.children %}
+        <ul>{% for c in h.children %}<li><a href="#{{ c.id }}">{{ c.title }}</a></li>{% endfor %}</ul>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
 
   <div class="prose">
     {{ page.content | safe }}
