@@ -1,6 +1,5 @@
 {
   "versions": {
-    "llmman": "0.1.0 (ad5efe57)",
     "llama.cpp": "b13741-96585a55b",
     "vLLM": "v0.36.0rc1.dev1011+ge48a6315f",
     "Ollama": "0.40.26"
@@ -14,97 +13,98 @@
     {
       "title": "llmman and Ollama",
       "note": "llmman runs Unsloth’s UD-Q4_K_XL build, Ollama runs Meta’s INT4 build. Ollama’s model comes from Ollama’s own registry, everything else from Docker Hub.",
+      "llmman": "0.1.981 (a9f0a5a)",
       "levels": [
         {
           "sessions": 1,
           "result": "faster",
-          "diff_pct": 7.1,
+          "diff_pct": 7.0,
           "rows": [
             {
               "name": "llmman",
               "own": true,
-              "output_tok_s": 25.612,
-              "output_min": 23.588,
-              "output_max": 27.381,
-              "reply_200_s": 5.801,
-              "ttft_p50_s": 0.931,
-              "ttft_p95_s": 4.09,
-              "decode_tok_s": 46.261,
-              "wall_s": 26.99
+              "output_tok_s": 25.061,
+              "output_min": 23.059,
+              "output_max": 26.204,
+              "reply_200_s": 6.048,
+              "ttft_p50_s": 1.023,
+              "ttft_p95_s": 4.181,
+              "decode_tok_s": 46.573,
+              "wall_s": 27.115
             },
             {
               "name": "Ollama",
               "own": false,
-              "output_tok_s": 23.868,
-              "output_min": 21.738,
-              "output_max": 25.832,
-              "reply_200_s": 6.188,
-              "ttft_p50_s": 1.186,
-              "ttft_p95_s": 4.418,
-              "decode_tok_s": 45.036,
-              "wall_s": 29.867
+              "output_tok_s": 23.44,
+              "output_min": 21.572,
+              "output_max": 24.332,
+              "reply_200_s": 6.416,
+              "ttft_p50_s": 1.259,
+              "ttft_p95_s": 4.42,
+              "decode_tok_s": 46.283,
+              "wall_s": 28.963
             }
           ]
         },
         {
           "sessions": 4,
           "result": "faster",
-          "diff_pct": 122.1,
+          "diff_pct": 121.9,
           "rows": [
             {
               "name": "llmman",
               "own": true,
-              "output_tok_s": 61.6,
-              "output_min": 58.404,
-              "output_max": 67.914,
-              "reply_200_s": 9.268,
-              "ttft_p50_s": 2.132,
-              "ttft_p95_s": 4.154,
-              "decode_tok_s": 28.921,
-              "wall_s": 21.26
+              "output_tok_s": 62.455,
+              "output_min": 56.482,
+              "output_max": 67.895,
+              "reply_200_s": 9.003,
+              "ttft_p50_s": 2.344,
+              "ttft_p95_s": 4.156,
+              "decode_tok_s": 30.021,
+              "wall_s": 21.593
             },
             {
               "name": "Ollama",
               "own": false,
-              "output_tok_s": 28.103,
-              "output_min": 27.119,
-              "output_max": 29.109,
-              "reply_200_s": 16.403,
-              "ttft_p50_s": 11.798,
-              "ttft_p95_s": 15.719,
-              "decode_tok_s": 45.561,
-              "wall_s": 48.282
+              "output_tok_s": 28.468,
+              "output_min": 26.66,
+              "output_max": 29.367,
+              "reply_200_s": 17.003,
+              "ttft_p50_s": 12.321,
+              "ttft_p95_s": 16.178,
+              "decode_tok_s": 44.535,
+              "wall_s": 49.135
             }
           ]
         },
         {
           "sessions": 8,
           "result": "faster",
-          "diff_pct": 112.5,
+          "diff_pct": 113.2,
           "rows": [
             {
               "name": "llmman",
               "own": true,
-              "output_tok_s": 63.106,
-              "output_min": 54.581,
-              "output_max": 70.799,
-              "reply_200_s": 15.435,
-              "ttft_p50_s": 7.448,
-              "ttft_p95_s": 11.29,
-              "decode_tok_s": 23.794,
-              "wall_s": 43.64
+              "output_tok_s": 63.618,
+              "output_min": 55.164,
+              "output_max": 68.291,
+              "reply_200_s": 15.802,
+              "ttft_p50_s": 7.604,
+              "ttft_p95_s": 11.329,
+              "decode_tok_s": 23.203,
+              "wall_s": 42.58
             },
             {
               "name": "Ollama",
               "own": false,
-              "output_tok_s": 29.303,
-              "output_min": 28.343,
-              "output_max": 30.562,
-              "reply_200_s": 30.917,
-              "ttft_p50_s": 25.739,
-              "ttft_p95_s": 33.147,
-              "decode_tok_s": 45.459,
-              "wall_s": 92.99
+              "output_tok_s": 29.328,
+              "output_min": 28.304,
+              "output_max": 30.124,
+              "reply_200_s": 31.529,
+              "ttft_p50_s": 26.468,
+              "ttft_p95_s": 32.238,
+              "decode_tok_s": 44.659,
+              "wall_s": 93.197
             }
           ]
         }
@@ -113,97 +113,98 @@
     {
       "title": "llmman and llama.cpp",
       "note": "Same model file on both sides. llama.cpp can use the same draft model too, if you pass the flag for it yourself.",
+      "llmman": "0.1.981 (a9f0a5a)",
       "levels": [
         {
           "sessions": 1,
           "result": "faster",
-          "diff_pct": 166.9,
+          "diff_pct": 161.7,
           "rows": [
             {
               "name": "llmman, draft model included",
               "own": true,
-              "output_tok_s": 25.612,
-              "output_min": 23.588,
-              "output_max": 27.381,
-              "reply_200_s": 5.801,
-              "ttft_p50_s": 0.931,
-              "ttft_p95_s": 4.09,
-              "decode_tok_s": 46.261,
-              "wall_s": 26.99
+              "output_tok_s": 25.061,
+              "output_min": 23.059,
+              "output_max": 26.204,
+              "reply_200_s": 6.048,
+              "ttft_p50_s": 1.023,
+              "ttft_p95_s": 4.181,
+              "decode_tok_s": 46.573,
+              "wall_s": 27.115
             },
             {
               "name": "llama.cpp, defaults",
               "own": false,
-              "output_tok_s": 9.632,
-              "output_min": 9.211,
-              "output_max": 9.821,
-              "reply_200_s": 18.244,
-              "ttft_p50_s": 1.209,
-              "ttft_p95_s": 4.385,
-              "decode_tok_s": 11.701,
-              "wall_s": 72.793
+              "output_tok_s": 9.534,
+              "output_min": 9.107,
+              "output_max": 9.783,
+              "reply_200_s": 18.242,
+              "ttft_p50_s": 1.269,
+              "ttft_p95_s": 4.367,
+              "decode_tok_s": 11.741,
+              "wall_s": 69.457
             }
           ]
         },
         {
           "sessions": 4,
           "result": "faster",
-          "diff_pct": 151.8,
+          "diff_pct": 148.1,
           "rows": [
             {
               "name": "llmman, draft model included",
               "own": true,
-              "output_tok_s": 61.6,
-              "output_min": 58.404,
-              "output_max": 67.914,
-              "reply_200_s": 9.268,
-              "ttft_p50_s": 2.132,
-              "ttft_p95_s": 4.154,
-              "decode_tok_s": 28.921,
-              "wall_s": 21.26
+              "output_tok_s": 62.455,
+              "output_min": 56.482,
+              "output_max": 67.895,
+              "reply_200_s": 9.003,
+              "ttft_p50_s": 2.344,
+              "ttft_p95_s": 4.156,
+              "decode_tok_s": 30.021,
+              "wall_s": 21.593
             },
             {
               "name": "llama.cpp, defaults",
               "own": false,
-              "output_tok_s": 24.781,
-              "output_min": 23.036,
-              "output_max": 26.368,
-              "reply_200_s": 20.792,
-              "ttft_p50_s": 2.539,
-              "ttft_p95_s": 15.716,
-              "decode_tok_s": 11.602,
-              "wall_s": 53.91
+              "output_tok_s": 25.26,
+              "output_min": 22.891,
+              "output_max": 28.588,
+              "reply_200_s": 20.589,
+              "ttft_p50_s": 2.52,
+              "ttft_p95_s": 15.708,
+              "decode_tok_s": 11.701,
+              "wall_s": 53.655
             }
           ]
         },
         {
           "sessions": 8,
           "result": "faster",
-          "diff_pct": 117.7,
+          "diff_pct": 117.1,
           "rows": [
             {
               "name": "llmman, draft model included",
               "own": true,
-              "output_tok_s": 63.106,
-              "output_min": 54.581,
-              "output_max": 70.799,
-              "reply_200_s": 15.435,
-              "ttft_p50_s": 7.448,
-              "ttft_p95_s": 11.29,
-              "decode_tok_s": 23.794,
-              "wall_s": 43.64
+              "output_tok_s": 63.618,
+              "output_min": 55.164,
+              "output_max": 68.291,
+              "reply_200_s": 15.802,
+              "ttft_p50_s": 7.604,
+              "ttft_p95_s": 11.329,
+              "decode_tok_s": 23.203,
+              "wall_s": 42.58
             },
             {
               "name": "llama.cpp, defaults",
               "own": false,
-              "output_tok_s": 28.633,
-              "output_min": 27.16,
-              "output_max": 30.495,
-              "reply_200_s": 35.109,
-              "ttft_p50_s": 15.692,
-              "ttft_p95_s": 25.99,
-              "decode_tok_s": 10.766,
-              "wall_s": 96.08
+              "output_tok_s": 28.865,
+              "output_min": 27.297,
+              "output_max": 29.802,
+              "reply_200_s": 35.544,
+              "ttft_p50_s": 15.696,
+              "ttft_p95_s": 25.794,
+              "decode_tok_s": 10.898,
+              "wall_s": 95.572
             }
           ]
         }
@@ -303,11 +304,13 @@
           ]
         }
       ],
-      "same_flags_label": "Same flags on both sides, both without a draft model"
+      "same_flags_label": "Same flags on both sides, both without a draft model",
+      "same_flags_llmman": "development build ad5efe5"
     },
     {
       "title": "llmman and vLLM",
       "note": "Same model files on both sides.",
+      "llmman": "development build 2a16b35",
       "levels": [
         {
           "sessions": 1,
@@ -503,6 +506,7 @@
   "draft_model": {
     "title": "With and without the draft model",
     "note": "llmman on llama.cpp, same model file.",
+    "llmman": "development build ad5efe5",
     "levels": [
       {
         "sessions": 1,

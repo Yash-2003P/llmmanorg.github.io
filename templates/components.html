@@ -58,9 +58,9 @@
 {#- A measured number: one decimal below 100, none above. -#}
 {% component num(v, digits=1) %}{% if v is number %}{% if v >= 100 %}{{ v | round | int }}{% else %}{{ v | round(precision=digits) }}{% endif %}{% else %}<span class="muted">n/a</span>{% endif %}{% endcomponent num %}
 
-{% component bench_rows(levels, title, settings) %}
+{% component bench_rows(levels, title, settings, llmman="") %}
 {%- for level in levels -%}{%- for row in level.rows -%}{%- if row.output_tok_s is number -%}
-<tr><td>{{ title }}</td><td>{{ settings }}</td><td>{{ level.sessions }}</td><th scope="row">{{ row.name }}</th><td>{{ <num v={row.output_tok_s} /> }}</td><td>{% if row.output_min is number and row.output_max is number %}{{ <num v={row.output_min} /> }} to {{ <num v={row.output_max} /> }}{% else %}<span class="muted">n/a</span>{% endif %}</td><td>{{ <num v={row.reply_200_s} /> }}</td><td>{{ <num v={row.ttft_p50_s} digits={2} /> }}</td><td>{{ <num v={row.ttft_p95_s} digits={2} /> }}</td><td>{{ <num v={row.decode_tok_s} /> }}</td><td>{{ <num v={row.wall_s} /> }}</td></tr>
+<tr><td>{{ title }}</td><td>{{ settings }}{% if llmman %}, llmman {{ llmman }}{% endif %}</td><td>{{ level.sessions }}</td><th scope="row">{{ row.name }}</th><td>{{ <num v={row.output_tok_s} /> }}</td><td>{% if row.output_min is number and row.output_max is number %}{{ <num v={row.output_min} /> }} to {{ <num v={row.output_max} /> }}{% else %}<span class="muted">n/a</span>{% endif %}</td><td>{{ <num v={row.reply_200_s} /> }}</td><td>{{ <num v={row.ttft_p50_s} digits={2} /> }}</td><td>{{ <num v={row.ttft_p95_s} digits={2} /> }}</td><td>{{ <num v={row.decode_tok_s} /> }}</td><td>{{ <num v={row.wall_s} /> }}</td></tr>
 {%- endif -%}{%- endfor -%}{%- endfor -%}
 {% endcomponent bench_rows %}
 
@@ -106,7 +106,7 @@
 </div>
 {%- if top > 0 -%}
 <details class="bench-data"><summary>All numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="All numbers"><table><thead><tr><th scope="col">Graph</th><th scope="col">Settings</th><th scope="col">Sessions</th><th scope="col">Setup</th><th scope="col">Output (tok/s)</th><th scope="col">Lowest to highest</th><th scope="col">200-token reply (s)</th><th scope="col">TTFT p50 (s)</th><th scope="col">TTFT p95 (s)</th><th scope="col">Decode (tok/s)</th><th scope="col">Wall (s)</th></tr></thead><tbody>
-{%- for g in graphs -%}{{ <bench_rows levels={g.levels} title={g.title} settings="as installed" /> }}{%- if g.same_flags is defined -%}{{ <bench_rows levels={g.same_flags} title={g.title} settings="same flags" /> }}{%- endif -%}{%- endfor -%}
+{%- for g in graphs -%}{{ <bench_rows levels={g.levels} title={g.title} settings="as installed" llmman={g.llmman | default(value="")} /> }}{%- if g.same_flags is defined -%}{{ <bench_rows levels={g.same_flags} title={g.title} settings="same flags" llmman={g.same_flags_llmman | default(value=g.llmman | default(value=""))} /> }}{%- endif -%}{%- endfor -%}
 </tbody></table></div></details>
 {%- endif -%}
 </div>

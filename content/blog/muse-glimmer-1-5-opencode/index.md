@@ -157,11 +157,10 @@ uses it without a setting.
 llmman against llama.cpp, Ollama and vLLM: 1, 4 and 8 coding sessions at once,
 on one NVIDIA DGX Spark, every tool with a context window of 262,144 tokens.
 
-**Result:** as installed, with llama.cpp as a downloaded program, llmman writes more
-tokens per second than Ollama and llama.cpp at 1, 4 and 8 sessions: 25.6, 61.6 and
-63.1, against 23.9, 28.1 and 29.3 for Ollama and 9.6, 24.8 and 28.6 for llama.cpp
-with its defaults. With vLLM the speed is the same: 11.9, 43.1 and 77.8 with llmman,
-11.9, 43.0 and 77.5 without.
+**Result:** as installed, llmman writes more tokens per second than Ollama and
+llama.cpp at 1, 4 and 8 sessions: 25.1, 62.5 and 63.6, against 23.4, 28.5 and 29.3
+for Ollama and 9.5, 25.3 and 28.9 for llama.cpp with its defaults. With vLLM the
+speed is the same: 11.9, 43.1 and 77.8 with llmman, 11.9, 43.0 and 77.5 without.
 
 ### Compared with llama.cpp
 
@@ -233,8 +232,8 @@ opencode
 
 {{ <bench graphs={[bench.graphs[0], bench.graphs[2]]} scale={bench.graphs} /> }}
 
-At 4 and 8 sessions, Ollama writes a single running reply faster: 45.6 and 45.5
-tokens per second, against 28.9 and 23.8 with llmman. It serves one request at a
+At 4 and 8 sessions, Ollama writes a single running reply faster: 44.5 and 44.7
+tokens per second, against 30.0 and 23.2 with llmman. It serves one request at a
 time while the others wait; llmman works on up to four together, and all are done
 sooner.
 
@@ -250,11 +249,11 @@ sooner.
   than 3% for llmman. The percentage is the average over pairs of runs, so it can
   differ a little from the ratio of the two bars.
 
-The bars show each tool as installed: we set the context window, have llmman run
-llama.cpp as a downloaded program, and leave the engine flags alone, so llmman and
-Ollama use the draft model that comes with their download. vLLM is the exception: on
-this machine it also gets a smaller share of the memory (60%), and by hand it needs
-three flags for tool calls that llmman adds itself.
+The bars show each tool as installed: we set the context window and leave the
+engine flags alone, so llmman and Ollama use the draft model that comes with their
+download. vLLM is the exception: on this machine it also gets a smaller share of the
+memory (60%), and by hand it needs three flags for tool calls that llmman adds
+itself.
 
 llmman has no inference engine of its own. It runs llama.cpp for GGUF models and
 vLLM for safetensors models, both unmodified. So we also compare them with the
@@ -276,10 +275,11 @@ of runs counts for both.
   llmman or to the test, we started a comparison again; the numbers are from its
   last series.
 - **Versions.** llama.cpp b13741, Ollama 0.40.26 and a vLLM nightly. The llama.cpp
-  and Ollama comparisons ran with a development build of llmman whose changes are
-  in release v0.1.981. The vLLM comparison ran with an earlier build.
-- **Runtime.** In the llama.cpp, Ollama and draft model comparisons, llmman ran
-  llama.cpp as a downloaded program (`LLMMAN_RUNTIME=bin`).
+  and Ollama comparisons ran with llmman v0.1.981 as installed. The same-flags
+  numbers for llama.cpp and the draft model graph come from a development build
+  whose changes are in that release, the vLLM comparison from an earlier one.
+- **Runtime.** For the same-flags numbers for llama.cpp and the draft model graph,
+  llmman ran llama.cpp as a downloaded program (`LLMMAN_RUNTIME=bin`).
 - **Slots.** llama.cpp answers four requests at once unless told otherwise, also
   inside llmman. Ollama answers one. The other sessions wait for their turn, and
   that wait is part of the reply time.
@@ -298,6 +298,7 @@ With llmman:
 ```sh
 llmman pull muse-glimmer-1.5
 export LLMMAN_CONTEXT_LENGTH=262144
+# Only for the same-flags numbers and the draft model graph:
 export LLMMAN_RUNTIME=bin
 # Only for the same-flags numbers:
 export LLMMAN_PROFILES=off LLMMAN_BUNDLED_DRAFT=off

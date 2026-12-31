@@ -120,6 +120,8 @@ A graph is one comparison of two setups:
   `ttft_p95_s`, `decode_tok_s` and `wall_s`
 - `same_flags`, optional: a second list of levels, shown as one small line
   and in the table. `same_flags_label` changes how the line begins
+- `llmman`, optional: the llmman build, shown in the table.
+  `same_flags_llmman` is for a `same_flags` list from another build
 
 Row names can be long: they then get a wider column, or a line of their own
 on a phone.
