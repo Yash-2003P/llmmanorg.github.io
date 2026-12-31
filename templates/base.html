@@ -12,7 +12,7 @@
 <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock og_title %}">
 <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock og_description %}">
 <meta property="og:url" content="{{ current_url | default(value=config.base_url) }}">
-<meta name="twitter:card" content="summary">
+{% block social %}<meta name="twitter:card" content="summary">{% endblock social %}
 
 <link rel="alternate" type="application/atom+xml" title="{{ config.title }} blog" href="{{ feed_url }}">
 <link rel="icon" href="{{ favicon }}" type="image/png">
@@ -71,9 +71,37 @@
       return false;
     }
   }
+  function copyButton(label) {
+    var b = d.createElement("button");
+    b.type = "button";
+    b.className = "copy";
+    b.textContent = "Copy";
+    b.setAttribute("aria-label", label);
+    b.setAttribute("data-copy", "");
+    return b;
+  }
+  // A copy button on every shell block of a launch post, and on every block of <side>. Older posts mix output into theirs.
+  d.querySelectorAll('.wide .prose pre > code[data-lang="sh"], .wide .prose pre > code[data-lang="bash"], .side pre > code').forEach(function (code) {
+    var box = d.createElement("div");
+    var pre = code.parentNode;
+    box.className = "codebox";
+    pre.replaceWith(box);
+    box.append(pre, copyButton("Copy code"));
+  });
+  // A large play button on top of a post's video.
+  d.querySelectorAll("[data-play]").forEach(function (b) {
+    var video = b.parentNode.querySelector("video");
+    b.hidden = false;
+    b.addEventListener("click", function () { video.controls = true; video.play(); video.focus(); });
+    video.controls = false;
+    video.addEventListener("play", function () { b.hidden = true; video.controls = true; });
+  });
+  d.querySelectorAll(".prompt").forEach(function (box) {
+    box.querySelector(".prompt-head").append(copyButton("Copy prompt"));
+  });
   d.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var code = b.closest(".pill").querySelector("code");
+      var code = b.closest(".pill, .codebox, .prompt").querySelector("code, .prompt-text");
       var show = function (ok) {
         b.textContent = ok ? "Copied" : "Failed";
         setTimeout(function () { b.textContent = "Copy"; }, 1500);

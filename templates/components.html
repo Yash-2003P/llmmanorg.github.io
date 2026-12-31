@@ -1,0 +1,113 @@
+{#- Building blocks for posts. How to use them: README.md, "Post components". -#}
+
+{#- A numbered sequence. Body: a Markdown ordered list. -#}
+{% component steps() %}
+<div class="steps">
+
+{{ body | markdown | safe }}
+
+</div>
+{% endcomponent steps %}
+
+{#- A box that folds out. Body: Markdown. -#}
+{% component fold(title) %}
+<details class="fold"><summary>{{ title }}</summary><div class="fold-body">
+
+{{ body | markdown | safe }}
+
+</div></details>
+{% endcomponent fold %}
+
+{#- Two or more ways to do one thing, side by side on a wide screen. Body: <side> blocks. -#}
+{% component compare() %}
+<div class="compare wide-fig">{{ body | safe }}</div>
+{% endcomponent compare %}
+
+{#- One column of <compare>. Body: Markdown. own: the accent color. -#}
+{% component side(title, own=false) %}
+<section class="side{% if own %} own{% endif %}"><p class="side-title">{{ title }}</p>
+
+{{ body | markdown | safe }}
+
+</section>
+{% endcomponent side %}
+
+{#- A prompt to copy. Body: plain text. -#}
+{% component prompt(title="Prompt") %}
+<blockquote class="prompt"><div class="prompt-head">{{ title }}</div><p class="prompt-text">{{ body | trim }}</p></blockquote>
+{% endcomponent prompt %}
+
+{#- A large picture. src: a file next to index.md, given as an absolute path or URL. -#}
+{% component shot(src, alt, width, height, caption="", badge="") %}
+<figure class="shot wide-fig"><img src="{{ src }}" alt="{{ alt }}" width="{{ width }}" height="{{ height }}" loading="lazy" decoding="async">
+{%- if caption or badge -%}<figcaption>{% if badge %}<span class="badge">{{ badge }}</span> {% endif %}{{ caption }}</figcaption>{%- endif -%}
+</figure>
+{% endcomponent shot %}
+
+{#- OpenCode's model list with a search typed in. The first row is selected. -#}
+{% component opencode_picker(query, rows, provider="llmman", caption="") %}
+<figure class="tui wide-fig"><div class="tui-screen" role="img" aria-label="OpenCode's model list with {{ query }} typed in the search box. The first row, {{ rows[0] }}, is selected."><div class="tui-dialog"><p class="tui-search"><span>{{ query }}<i class="tui-cursor"></i></span><span class="tui-dim">esc</span></p>
+{%- for row in rows -%}
+<p class="tui-row{% if loop.first %} is-on{% endif %}"><span class="tui-name">{{ row }}</span> <span class="tui-dim">{{ provider }}</span></p>
+{%- endfor -%}
+<p class="tui-foot"><span>connect integration <span class="tui-dim">ctrl+a</span></span><span>favorite <span class="tui-dim">ctrl+f</span></span></p></div></div>
+{%- if caption -%}<figcaption>{{ caption }}</figcaption>{%- endif -%}
+</figure>
+{% endcomponent opencode_picker %}
+
+{#- A measured number: one decimal below 100, none above. -#}
+{% component num(v, digits=1) %}{% if v is number %}{% if v >= 100 %}{{ v | round | int }}{% else %}{{ v | round(precision=digits) }}{% endif %}{% else %}<span class="muted">n/a</span>{% endif %}{% endcomponent num %}
+
+{% component bench_rows(levels, title, settings) %}
+{%- for level in levels -%}{%- for row in level.rows -%}{%- if row.output_tok_s is number -%}
+<tr><td>{{ title }}</td><td>{{ settings }}</td><td>{{ level.sessions }}</td><th scope="row">{{ row.name }}</th><td>{{ <num v={row.output_tok_s} /> }}</td><td>{% if row.output_min is number and row.output_max is number %}{{ <num v={row.output_min} /> }} to {{ <num v={row.output_max} /> }}{% else %}<span class="muted">n/a</span>{% endif %}</td><td>{{ <num v={row.reply_200_s} /> }}</td><td>{{ <num v={row.ttft_p50_s} digits={2} /> }}</td><td>{{ <num v={row.ttft_p95_s} digits={2} /> }}</td><td>{{ <num v={row.decode_tok_s} /> }}</td><td>{{ <num v={row.wall_s} /> }}</td></tr>
+{%- endif -%}{%- endfor -%}{%- endfor -%}
+{% endcomponent bench_rows %}
+
+{#- One line for the second list of levels. The last sentence needs a result of
+    "same" or "faster" at every level. -#}
+{% component bench_same(g) %}
+{%- set full = true -%}{%- set no_cost = true -%}
+{%- for level in g.same_flags -%}{%- for row in level.rows -%}{%- if row.output_tok_s is not number -%}{%- set_global full = false -%}{%- endif -%}{%- endfor -%}{%- if level.result != "same" and level.result != "faster" -%}{%- set_global no_cost = false -%}{%- endif -%}{%- endfor -%}
+{%- if full -%}<p class="bench-note bench-same">{% if g.same_flags_label is defined %}{{ g.same_flags_label }}{% else %}Same flags on both sides{% endif %}:
+{%- for level in g.same_flags %} {{ <num v={level.rows[0].output_tok_s} /> }} and {{ <num v={level.rows[1].output_tok_s} /> }}{% if loop.first %} tokens per second{% endif %} at {{ level.sessions }}{% if loop.first %} {% if level.sessions == 1 %}session{% else %}sessions{% endif %}{% endif %}{% if loop.last %}.{% else %},{% endif %}{%- endfor -%}
+{%- if no_cost %} llmman itself costs no speed here.{%- endif -%}</p>{%- endif -%}
+{% endcomponent bench_same %}
+
+{% component bench_card(g, top, example) %}
+{%- set measured = false -%}{%- set long = false -%}
+{%- for level in g.levels -%}{%- for row in level.rows -%}{%- if row.output_tok_s is number -%}{%- set_global measured = true -%}{%- endif -%}{%- if row.name | length > 12 -%}{%- set_global long = true -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+<figure class="bench-card{% if long %} has-long{% endif %}"><figcaption><span class="bench-title">{{ g.title }}</span>{% if example or g.example %} <span class="badge">Example data</span>{% endif %}</figcaption>
+{%- if measured -%}
+<div class="bench-key" aria-hidden="true"><span>tokens per second</span><span>200-token reply</span></div>
+{%- for level in g.levels -%}
+<p class="bench-head"><span>{{ level.sessions }} {% if level.sessions == 1 %}session{% else %}sessions{% endif %}</span>
+{%- if level.result == "same" -%}<span class="bench-result">same speed</span>
+{%- elif level.result and level.diff_pct is number -%}<span class="bench-result{% if level.result == "faster" %} is-up{% endif %}">{{ level.diff_pct | abs | round(precision=1) }}% {{ level.result }}</span>{%- endif -%}</p><ul>
+{%- for row in level.rows -%}{%- if row.output_tok_s is number -%}
+<li{% if row.own %} class="own"{% endif %}><span class="bench-name">{{ row.name }}</span><span class="bench-track" aria-hidden="true"><span class="bench-bar" style="width:{{ row.output_tok_s / top * 100 }}%"></span>{% if row.output_min is number and row.output_max is number %}<span class="bench-range" style="left:{{ row.output_min / top * 100 }}%;width:{{ (row.output_max - row.output_min) / top * 100 }}%"></span>{% endif %}</span><span class="bench-value">{{ <num v={row.output_tok_s} /> }}<span class="sr"> tokens per second,</span></span><span class="bench-time">{{ <num v={row.reply_200_s} /> }}{% if row.reply_200_s is number %} s<span class="sr"> for a reply of 200 tokens</span>{% endif %}</span></li>
+{%- endif -%}{%- endfor -%}
+</ul>
+{%- endfor -%}
+{%- else -%}<p class="bench-none">Not measured yet.</p>{%- endif -%}
+<p class="bench-note">{{ g.note }}</p>
+{%- if g.same_flags is defined -%}{{ <bench_same g={g} /> }}{%- endif -%}</figure>
+{% endcomponent bench_card %}
+
+{#- Bar charts, one card per graph, with one table of all numbers folded under
+    them. All cards share one scale: that of the graphs in scale, if given. A graph without numbers says so. The data
+    format is in README.md, "Benchmark charts". -#}
+{% component bench(graphs, scale=[], example=false) %}
+{%- set top = 0 -%}{%- set scaled = scale -%}
+{%- if scale | length == 0 -%}{%- set_global scaled = graphs -%}{%- endif -%}
+{%- for g in scaled -%}{%- for level in g.levels -%}{%- for row in level.rows -%}{%- for v in [row.output_tok_s, row.output_max] -%}{%- if v is number -%}{%- if v > top -%}{%- set_global top = v -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endfor -%}{%- endfor -%}
+<div class="bench{% if graphs | length > 1 or scale | length > 0 %} wide-fig{% endif %}"><div class="bench-cards">
+{%- for g in graphs -%}{{ <bench_card g={g} top={top} example={example} /> }}{%- endfor -%}
+</div>
+{%- if top > 0 -%}
+<details class="bench-data"><summary>All numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="All numbers"><table><thead><tr><th scope="col">Graph</th><th scope="col">Settings</th><th scope="col">Sessions</th><th scope="col">Setup</th><th scope="col">Output (tok/s)</th><th scope="col">Lowest to highest</th><th scope="col">200-token reply (s)</th><th scope="col">TTFT p50 (s)</th><th scope="col">TTFT p95 (s)</th><th scope="col">Decode (tok/s)</th><th scope="col">Wall (s)</th></tr></thead><tbody>
+{%- for g in graphs -%}{{ <bench_rows levels={g.levels} title={g.title} settings="as installed" /> }}{%- if g.same_flags is defined -%}{{ <bench_rows levels={g.same_flags} title={g.title} settings="same flags" /> }}{%- endif -%}{%- endfor -%}
+</tbody></table></div></details>
+{%- endif -%}
+</div>
+{% endcomponent bench %}
